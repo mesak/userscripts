@@ -19,7 +19,7 @@
 | [NewFaceForDokiitoys](new_face_for_dokiitoys/) | 1.1 | 2022-10-06 | [連結](https://greasyfork.org/scripts/443585) | [![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f)](https://raw.githubusercontent.com/mesak/userscripts/main/new_face_for_dokiitoys/script.user.js) |
 | [twbuyer](twbuyer/) | 0.2 | 2021-12-16 | [連結](https://greasyfork.org/scripts/437120) | [![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f)](https://raw.githubusercontent.com/mesak/userscripts/main/twbuyer/script.user.js) |
 | [yunfile_auto_click](yunfile_auto_click/) | 0.1 | 2014-10-17 | [連結](https://greasyfork.org/scripts/5824) | [![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f)](https://raw.githubusercontent.com/mesak/userscripts/main/yunfile_auto_click/script.user.js) |
-| [Threads GitHub Mode](threads_themes_github/) | 1.1.0 | - | 未發布 | [![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f)](https://raw.githubusercontent.com/mesak/userscripts/main/threads_themes_github/script.user.js) |
+| [Threads GitHub Mode](threads_themes_github/) | 1.2.0 | - | 未發布 | [![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f)](https://raw.githubusercontent.com/mesak/userscripts/main/threads_themes_github/script.user.js) |
 
 ## 放置規則
 
