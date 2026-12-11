@@ -7,6 +7,8 @@
 """
 import json
 import re
+import subprocess
+from datetime import date
 import urllib.request
 from pathlib import Path
 
@@ -74,6 +76,15 @@ def version_key(version):
     return [int(n) for n in re.findall(r"\d+", version)]
 
 
+def last_commit_date(path):
+    """未發布的腳本沒有線上日期，用最後一次 commit 日期；還沒 commit 就用今天。"""
+    out = subprocess.run(
+        ["git", "log", "-1", "--format=%cs", "--", str(path)],
+        cwd=ROOT, capture_output=True, text=True,
+    ).stdout.strip()
+    return out or date.today().isoformat()
+
+
 def script_readme(s, code):
     sites = meta(code, "match") or meta(code, "include")
     return "\n".join([
@@ -95,7 +106,7 @@ def script_readme(s, code):
 def main():
     scripts = json.loads(fetch(USER_URL + ".json"))["scripts"]
     rows = []
-    for s in sorted(scripts, key=lambda x: x["code_updated_at"], reverse=True):
+    for s in scripts:
         folder = FOLDERS.get(s["id"], f"script_{s['id']}")
         target = ROOT / folder / "script.user.js"
         target.parent.mkdir(exist_ok=True)
@@ -110,18 +121,21 @@ def main():
         readme = target.parent / "README.md"
         if not readme.exists():
             readme.write_text(script_readme(s, code), encoding="utf-8")
-        rows.append(
+        updated = s["code_updated_at"][:10]
+        rows.append((
+            folder,
             f"| [{s['name']}]({folder}/) | {(meta(code, 'version') or [s['version']])[0]} "
-            f"| {s['code_updated_at'][:10]} | [連結](https://greasyfork.org/scripts/{s['id']}) "
-            f"| {install_button(folder, '')} |"
-        )
+            f"| {updated} | [連結](https://greasyfork.org/scripts/{s['id']}) "
+            f"| {install_button(folder, '')} |",
+        ))
     listed = {FOLDERS.get(s["id"], f"script_{s['id']}") for s in scripts}
     for path in sorted(ROOT.glob("*/script.user.js")):
         if path.parent.name in listed:
             continue
         code = path.read_bytes()
         name = (meta(code, "name") or [path.parent.name])[0]
-        rows.append(f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | - | 未發布 | {install_button(path.parent.name, '')} |")
+        updated = last_commit_date(path)
+        rows.append((path.parent.name, f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | {updated} | 未發布 | {install_button(path.parent.name, '')} |"))
     add_install_buttons()
     (ROOT / "README.md").write_text("\n".join([
         "# userscripts",
@@ -132,7 +146,7 @@ def main():
         "",
         "| 腳本 | 版本 | 最後更新 | Greasy Fork | 安裝 |",
         "|---|---|---|---|---|",
-        *rows,
+        *[row for _, row in sorted(rows)],  # 依資料夾名稱，與 GitHub 首頁的檔案清單同順序
         "",
         RULES,
     ]), encoding="utf-8")
