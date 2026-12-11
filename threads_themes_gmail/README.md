@@ -1,0 +1,55 @@
+# Threads Gmail Mode
+
+把 Threads 換成 Gmail（或 Outlook）郵件外觀的油猴腳本。
+
+- 版本：1.2.2
+- 腳本檔：`script.user.js`
+- Greasy Fork：https://greasyfork.org/scripts/610263
+- 適用網站：threads.com、threads.net
+
+## 原由
+
+想把 Threads 看起來像 Gmail 信箱，並且用油猴腳本的方式使用，不必另外載入瀏覽器擴充套件。
+
+本腳本 fork 自 [letaidowaht/threads-themes](https://github.com/letaidowaht/threads-themes)（原作者：letaidowaht）。原專案是 Chrome / Edge 擴充套件，已提供 Gmail 與 Outlook 兩種主題，這裡把它改成單一油猴腳本。
+
+## 與原專案的差異
+
+- 打包成單一 `.user.js`，預設使用 Gmail 主題
+- 原本 popup 的設定改到油猴選單
+- 回覆串改成 Gmail 對話串版面
+- 修正貼文內文混入按鈕數字、介面文字與串文編號
+
+## 安裝
+
+1. 瀏覽器安裝 Tampermonkey（油猴）。Chrome / Edge 可能需要開啟「允許使用者指令碼」或開發人員模式。
+2. 從 Greasy Fork 安裝；或在 Tampermonkey 新增腳本，貼上 `script.user.js` 的內容後儲存。
+3. 重新整理 Threads。
+
+如果同時裝了原本的擴充套件，請先停用，避免衝突。
+
+## 操作
+
+| 按鍵 | 功能 |
+|---|---|
+| `Esc` | 老闆鍵 |
+| `Alt+Shift+O` | 開啟 / 關閉郵件模式 |
+| `↑` `↓` | 切換郵件 |
+| `Space` | 顯示圖片與影片 |
+
+油猴選單可以切換主題、圖片模糊、滑鼠懸停預覽、`[外部郵件]` 前綴、分頁偽裝，以及設定信箱帳號、收件者名稱和分頁標題。
+
+## 更新紀錄
+
+| 版本 | 內容 |
+|---|---|
+| 1.2.2 | 清除串文編號（1/2、2/2）；修正按鈕數值的移除判斷 |
+| 1.2.1 | 修正內文混入按鈕數字與介面文字 |
+| 1.2.0 | 回覆串改成 Gmail 對話串版面 |
+| 1.1.0 | 第一版油猴腳本 |
+
+腳本會透過 Greasy Fork 檢查更新。修改內容後要提高 `@version`，油猴才會更新。
+
+## 授權
+
+腳本檔頭標示 MIT，但原專案目前沒有附授權條款。公開散布前請先取得原作者同意。

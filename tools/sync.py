@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""從 Greasy Fork 備份腳本。用法：python3 tools/sync.py
+
+- 只有線上版本號較新（或本機沒有）時才覆寫 script.user.js
+- 各資料夾的 README.md 只在不存在時產生，手動修改不會被蓋掉
+- 根目錄 README.md 每次重新產生
+"""
+import json
+import re
+import urllib.request
+from pathlib import Path
+
+USER_URL = "https://greasyfork.org/zh-TW/users/4065-mesak-chuang"
+ROOT = Path(__file__).resolve().parent.parent
+FOLDERS = {
+    610263: "threads_themes_gmail",
+    605276: "anigamer_list_rating",
+    556539: "dailygh_theater_mode",
+    554765: "sukebei_batch_search",
+    520047: "pchome_intercept_event",
+    467784: "hidden_no_need",
+    463698: "twidouga_viewer",
+    454453: "gmail_filter",
+    452817: "pchome_search_title_filter",
+    443585: "new_face_for_dokiitoys",
+    437120: "twbuyer",
+    5824: "yunfile_auto_click",
+    3780: "taobao_fixed",
+}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "userscript-backup"})
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return res.read()
+
+
+def meta(code, key):
+    return re.findall(rf"^//\s*@{key}[ \t]+(.+?)\s*$", code.decode("utf-8", "replace"), re.M)
+
+
+def version_key(version):
+    return [int(n) for n in re.findall(r"\d+", version)]
+
+
+def script_readme(s, code):
+    sites = meta(code, "match") or meta(code, "include")
+    return "\n".join([
+        f"# {s['name']}",
+        "",
+        s.get("description") or "",
+        "",
+        f"- Greasy Fork：https://greasyfork.org/scripts/{s['id']}",
+        "- 腳本檔：`script.user.js`",
+        f"- 授權：{s.get('license') or '未標示'}",
+        "",
+        "## 適用網站",
+        "",
+        *[f"- `{x}`" for x in sites],
+        "",
+    ])
+
+
+def main():
+    scripts = json.loads(fetch(USER_URL + ".json"))["scripts"]
+    rows = []
+    for s in sorted(scripts, key=lambda x: x["code_updated_at"], reverse=True):
+        folder = FOLDERS.get(s["id"], f"script_{s['id']}")
+        target = ROOT / folder / "script.user.js"
+        target.parent.mkdir(exist_ok=True)
+        old = target.read_bytes() if target.exists() else None
+        local = (meta(old, "version") or [""])[0] if old else ""
+        if old is None or version_key(s["version"]) > version_key(local):
+            code = fetch(s["code_url"])
+            target.write_bytes(code)
+            print(f"更新 {folder} {local or '-'} -> {s['version']}")
+        else:
+            code = old
+        readme = target.parent / "README.md"
+        if not readme.exists():
+            readme.write_text(script_readme(s, code), encoding="utf-8")
+        rows.append(
+            f"| [{s['name']}]({folder}/) | {(meta(code, 'version') or [s['version']])[0]} "
+            f"| {s['code_updated_at'][:10]} | [連結](https://greasyfork.org/scripts/{s['id']}) |"
+        )
+    (ROOT / "README.md").write_text("\n".join([
+        "# userscripts",
+        "",
+        f"我的油猴腳本備份。來源：[Greasy Fork]({USER_URL})",
+        "",
+        "更新備份：`python3 tools/sync.py`",
+        "",
+        "| 腳本 | 版本 | 最後更新 | Greasy Fork |",
+        "|---|---|---|---|",
+        *rows,
+        "",
+    ]), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
