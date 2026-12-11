@@ -1,5 +1,7 @@
 # Threads Gmail Mode
 
+[![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/mesak/userscripts/main/threads_themes_gmail/script.user.js)
+
 把 Threads 換成 Gmail（或 Outlook）郵件外觀的油猴腳本。
 
 - 版本：1.2.2

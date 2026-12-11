@@ -1,5 +1,7 @@
 # Threads GitHub Mode
 
+[![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/mesak/userscripts/main/threads_themes_github/script.user.js)
+
 把 Threads 換成 GitHub Issues 外觀的油猴腳本：貼文是 issue 清單，點開後是 issue 頁，回覆是留言。深淺色預設跟隨系統。
 
 - 版本：1.1.0

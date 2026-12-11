@@ -1,5 +1,7 @@
 # PCHOME_intercept_EVENT
 
+[![安裝腳本](https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/mesak/userscripts/main/pchome_intercept_event/script.user.js)
+
 intercept mouse down event
 
 - Greasy Fork：https://greasyfork.org/scripts/520047

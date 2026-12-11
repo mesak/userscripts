@@ -12,6 +12,8 @@ from pathlib import Path
 
 USER_URL = "https://greasyfork.org/zh-TW/users/4065-mesak-chuang"
 ROOT = Path(__file__).resolve().parent.parent
+RAW_URL = "https://raw.githubusercontent.com/mesak/userscripts/main"
+BADGE = "https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC-Tampermonkey-2ea44f"
 FOLDERS = {
     610263: "threads_themes_gmail",
     605276: "anigamer_list_rating",
@@ -32,7 +34,7 @@ RULES = """## 放置規則
 
 1. 一支腳本一個資料夾，放在根目錄。資料夾名稱用小寫英文加底線；同一網站的不同外觀用 `<網站>_themes_<外觀>`，例如 `threads_themes_gmail`、`threads_themes_github`。
 2. 腳本固定命名 `script.user.js`，檔頭要有 `@name`、`@version`、`@match`、`@license`。
-3. 每個資料夾要有 `README.md`：用途、適用網站、授權；改作別人的專案要寫明來源。
+3. 每個資料夾要有 `README.md`：安裝按鈕（`sync.py` 自動加）、用途、適用網站、授權；改作別人的專案要寫明來源。
 4. 修改腳本內容要提高 `@version`。
 5. 打包工具等附屬檔放在該腳本的資料夾；整個 repo 共用的工具放 `tools/`。
 6. 不放金鑰、密碼、個資；檔名含 `.private.` 的檔案不進版控。
@@ -49,6 +51,23 @@ def fetch(url):
 
 def meta(code, key):
     return re.findall(rf"^//\s*@{key}[ \t]+(.+?)\s*$", code.decode("utf-8", "replace"), re.M)
+
+
+def install_button(folder, style="?style=for-the-badge&logo=tampermonkey&logoColor=white"):
+    return f"[![安裝腳本]({BADGE}{style})]({RAW_URL}/{folder}/script.user.js)"
+
+
+def add_install_buttons():
+    """資料夾 README 缺安裝按鈕時，插在標題下面。"""
+    for script in ROOT.glob("*/script.user.js"):
+        readme = script.parent / "README.md"
+        if not readme.exists():
+            continue
+        text = readme.read_text(encoding="utf-8")
+        if f"{RAW_URL}/{script.parent.name}/script.user.js" in text:
+            continue
+        title, _, rest = text.partition("\n")
+        readme.write_text(f"{title}\n\n{install_button(script.parent.name)}\n{rest}", encoding="utf-8")
 
 
 def version_key(version):
@@ -93,7 +112,8 @@ def main():
             readme.write_text(script_readme(s, code), encoding="utf-8")
         rows.append(
             f"| [{s['name']}]({folder}/) | {(meta(code, 'version') or [s['version']])[0]} "
-            f"| {s['code_updated_at'][:10]} | [連結](https://greasyfork.org/scripts/{s['id']}) |"
+            f"| {s['code_updated_at'][:10]} | [連結](https://greasyfork.org/scripts/{s['id']}) "
+            f"| {install_button(folder, '')} |"
         )
     listed = {FOLDERS.get(s["id"], f"script_{s['id']}") for s in scripts}
     for path in sorted(ROOT.glob("*/script.user.js")):
@@ -101,7 +121,8 @@ def main():
             continue
         code = path.read_bytes()
         name = (meta(code, "name") or [path.parent.name])[0]
-        rows.append(f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | - | 未發布 |")
+        rows.append(f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | - | 未發布 | {install_button(path.parent.name, '')} |")
+    add_install_buttons()
     (ROOT / "README.md").write_text("\n".join([
         "# userscripts",
         "",
@@ -109,8 +130,8 @@ def main():
         "",
         "更新備份：`python3 tools/sync.py`",
         "",
-        "| 腳本 | 版本 | 最後更新 | Greasy Fork |",
-        "|---|---|---|---|",
+        "| 腳本 | 版本 | 最後更新 | Greasy Fork | 安裝 |",
+        "|---|---|---|---|---|",
         *rows,
         "",
         RULES,
