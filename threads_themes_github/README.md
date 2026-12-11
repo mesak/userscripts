@@ -1,8 +1,8 @@
 # Threads GitHub Mode
 
-把 Threads 換成 GitHub Issues 外觀的油猴腳本：貼文是 issue 清單，點開後是 issue 頁，回覆是留言。深淺色跟隨系統。
+把 Threads 換成 GitHub Issues 外觀的油猴腳本：貼文是 issue 清單，點開後是 issue 頁，回覆是留言。深淺色預設跟隨系統。
 
-- 版本：1.0.0
+- 版本：1.1.0
 - 腳本檔：`script.user.js`
 - 適用網站：threads.com、threads.net
 - 狀態：尚未發布到 Greasy Fork
@@ -21,7 +21,7 @@
 | `↑` `↓` | 切換 issue |
 | `Space` | 顯示圖片與影片 |
 
-油猴選單可以設定 repo 名稱（`owner/repo`）、分頁標題，以及圖片模糊、懸停預覽、分頁偽裝的開關。
+油猴選單可以切換深淺色（跟隨系統／淺色／深色）、設定 repo 名稱（`owner/repo`）、分頁標題，以及圖片模糊、懸停預覽、分頁偽裝的開關。
 
 ## 來源與授權
 

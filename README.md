@@ -19,7 +19,7 @@
 | [NewFaceForDokiitoys](new_face_for_dokiitoys/) | 1.1 | 2022-10-06 | [連結](https://greasyfork.org/scripts/443585) |
 | [twbuyer](twbuyer/) | 0.2 | 2021-12-16 | [連結](https://greasyfork.org/scripts/437120) |
 | [yunfile_auto_click](yunfile_auto_click/) | 0.1 | 2014-10-17 | [連結](https://greasyfork.org/scripts/5824) |
-| [Threads GitHub Mode](threads_themes_github/) | 1.0.0 | - | 未發布 |
+| [Threads GitHub Mode](threads_themes_github/) | 1.1.0 | - | 未發布 |
 
 ## 放置規則
 
