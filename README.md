@@ -19,3 +19,15 @@
 | [NewFaceForDokiitoys](new_face_for_dokiitoys/) | 1.1 | 2022-10-06 | [連結](https://greasyfork.org/scripts/443585) |
 | [twbuyer](twbuyer/) | 0.2 | 2021-12-16 | [連結](https://greasyfork.org/scripts/437120) |
 | [yunfile_auto_click](yunfile_auto_click/) | 0.1 | 2014-10-17 | [連結](https://greasyfork.org/scripts/5824) |
+| [Threads GitHub Mode](threads_themes_github/) | 1.0.0 | - | 未發布 |
+
+## 放置規則
+
+1. 一支腳本一個資料夾，放在根目錄。資料夾名稱用小寫英文加底線；同一網站的不同外觀用 `<網站>_themes_<外觀>`，例如 `threads_themes_gmail`、`threads_themes_github`。
+2. 腳本固定命名 `script.user.js`，檔頭要有 `@name`、`@version`、`@match`、`@license`。
+3. 每個資料夾要有 `README.md`：用途、適用網站、授權；改作別人的專案要寫明來源。
+4. 修改腳本內容要提高 `@version`。
+5. 打包工具等附屬檔放在該腳本的資料夾；整個 repo 共用的工具放 `tools/`。
+6. 不放金鑰、密碼、個資；檔名含 `.private.` 的檔案不進版控。
+7. 發布到 Greasy Fork 後，在 `tools/sync.py` 的 `FOLDERS` 加上「腳本 ID: 資料夾名稱」。
+8. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。

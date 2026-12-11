@@ -28,6 +28,18 @@ FOLDERS = {
     3780: "taobao_fixed",
 }
 
+RULES = """## 放置規則
+
+1. 一支腳本一個資料夾，放在根目錄。資料夾名稱用小寫英文加底線；同一網站的不同外觀用 `<網站>_themes_<外觀>`，例如 `threads_themes_gmail`、`threads_themes_github`。
+2. 腳本固定命名 `script.user.js`，檔頭要有 `@name`、`@version`、`@match`、`@license`。
+3. 每個資料夾要有 `README.md`：用途、適用網站、授權；改作別人的專案要寫明來源。
+4. 修改腳本內容要提高 `@version`。
+5. 打包工具等附屬檔放在該腳本的資料夾；整個 repo 共用的工具放 `tools/`。
+6. 不放金鑰、密碼、個資；檔名含 `.private.` 的檔案不進版控。
+7. 發布到 Greasy Fork 後，在 `tools/sync.py` 的 `FOLDERS` 加上「腳本 ID: 資料夾名稱」。
+8. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。
+"""
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "userscript-backup"})
@@ -83,6 +95,13 @@ def main():
             f"| [{s['name']}]({folder}/) | {(meta(code, 'version') or [s['version']])[0]} "
             f"| {s['code_updated_at'][:10]} | [連結](https://greasyfork.org/scripts/{s['id']}) |"
         )
+    listed = {FOLDERS.get(s["id"], f"script_{s['id']}") for s in scripts}
+    for path in sorted(ROOT.glob("*/script.user.js")):
+        if path.parent.name in listed:
+            continue
+        code = path.read_bytes()
+        name = (meta(code, "name") or [path.parent.name])[0]
+        rows.append(f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | - | 未發布 |")
     (ROOT / "README.md").write_text("\n".join([
         "# userscripts",
         "",
@@ -94,6 +113,7 @@ def main():
         "|---|---|---|---|",
         *rows,
         "",
+        RULES,
     ]), encoding="utf-8")
 
 
