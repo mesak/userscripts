@@ -41,7 +41,8 @@ RULES = """## 放置規則
 5. 打包工具等附屬檔放在該腳本的資料夾；整個 repo 共用的工具放 `tools/`。
 6. 不放金鑰、密碼、個資；檔名含 `.private.` 的檔案不進版控。
 7. 發布到 Greasy Fork 後，在 `tools/sync.py` 的 `FOLDERS` 加上「腳本 ID: 資料夾名稱」。
-8. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。
+8. 同網站多版本的功能對照放 `docs/`，改功能時一起更新：[Threads 三版功能對照](docs/threads-features.md)。
+9. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。
 """
 
 
