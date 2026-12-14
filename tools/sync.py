@@ -42,8 +42,27 @@ RULES = """## 放置規則
 6. 不放金鑰、密碼、個資；檔名含 `.private.` 的檔案不進版控。
 7. 發布到 Greasy Fork 後，在 `tools/sync.py` 的 `FOLDERS` 加上「腳本 ID: 資料夾名稱」。
 8. 同網站多版本的功能對照放 `docs/`，改功能時一起更新：[Threads 三版功能對照](docs/threads-features.md)。
-9. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。
+9. 廢棄的腳本不刪除，把資料夾名稱加進 `sync.py` 的 `ARCHIVED`。
+10. 根目錄 `README.md` 由 `tools/sync.py` 產生，不要手改；要改本規則就改 `sync.py` 裡的 `RULES`。
 """
+
+
+# 封存（廢棄）：保留備份，不再維護
+ARCHIVED = {"new_face_for_dokiitoys", "twbuyer", "yunfile_auto_click"}
+ARCHIVE_NOTE = "> **已封存（廢棄）**：此腳本不再維護，僅保留備份。"
+
+
+def add_archive_notes():
+    """封存腳本的資料夾 README 缺註記時，插在標題下面。"""
+    for folder in sorted(ARCHIVED):
+        readme = ROOT / folder / "README.md"
+        if not readme.exists():
+            continue
+        text = readme.read_text(encoding="utf-8")
+        if ARCHIVE_NOTE in text:
+            continue
+        title, _, rest = text.partition("\n")
+        readme.write_text(f"{title}\n\n{ARCHIVE_NOTE}\n{rest}", encoding="utf-8")
 
 
 def fetch(url):
@@ -138,6 +157,7 @@ def main():
         updated = last_commit_date(path)
         rows.append((path.parent.name, f"| [{name}]({path.parent.name}/) | {(meta(code, 'version') or ['-'])[0]} | {updated} | 未發布 | {install_button(path.parent.name, '')} |"))
     add_install_buttons()
+    add_archive_notes()
     (ROOT / "README.md").write_text("\n".join([
         "# userscripts",
         "",
@@ -147,7 +167,15 @@ def main():
         "",
         "| 腳本 | 版本 | 最後更新 | Greasy Fork | 安裝 |",
         "|---|---|---|---|---|",
-        *[row for _, row in sorted(rows)],  # 依資料夾名稱，與 GitHub 首頁的檔案清單同順序
+        *[row for folder, row in sorted(rows) if folder not in ARCHIVED],  # 依資料夾名稱，與 GitHub 首頁的檔案清單同順序
+        "",
+        "## 已封存（廢棄）",
+        "",
+        "不再維護，僅保留備份。",
+        "",
+        "| 腳本 | 版本 | 最後更新 | Greasy Fork | 安裝 |",
+        "|---|---|---|---|---|",
+        *[row for folder, row in sorted(rows) if folder in ARCHIVED],
         "",
         RULES,
     ]), encoding="utf-8")
