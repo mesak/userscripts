@@ -4,7 +4,7 @@
 
 把 Threads 換成 GitHub Issues 外觀的油猴腳本：貼文是 issue 清單，點開後是 issue 頁，回覆是留言。深淺色預設跟隨系統。
 
-- 版本：1.2.0
+- 版本：1.3.0
 - 腳本檔：`script.user.js`
 - 適用網站：threads.com、threads.net
 - 狀態：尚未發布到 Greasy Fork

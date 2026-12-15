@@ -4,7 +4,7 @@
 
 把 Threads 換成 Excel 試算表外觀的油猴腳本：每則貼文是一列，資料編輯列顯示目前那列的全文，點開後在右側「註解」窗格看內容與回覆。`Esc` 老闆鍵會切成假的部門預算表。
 
-- 版本：1.1.0
+- 版本：1.2.0
 - 腳本檔：`script.user.js`
 - 適用網站：threads.com、threads.net
 - 狀態：尚未發布到 Greasy Fork

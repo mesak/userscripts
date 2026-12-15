@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Threads Gmail Mode
 // @namespace    https://github.com/letaidowaht/threads-themes
-// @version      1.3.0
+// @version      1.4.0
 // @description  把 Threads 換成 Gmail / Outlook 郵件外觀（圖片模糊、Esc 老闆鍵、分頁偽裝）。Fork 自 letaidowaht/threads-themes
 // @author       letaidowaht（原作者）
 // @homepageURL  https://github.com/letaidowaht/threads-themes
@@ -31,6 +31,17 @@
   'use strict';
 
   const main = () => {
+
+  const THEME_ID = 'gmail';
+  const THEME_LABEL = 'Gmail';
+  // 多個 Threads 版型同時安裝時只讓先載入的那支作用，避免畫面與快速鍵互相打架
+  const OWNER_ATTR = 'data-to-theme-owner';
+  const otherOwner = document.documentElement.getAttribute(OWNER_ATTR);
+  if (otherOwner && otherOwner !== THEME_ID) {
+    console.info('[Threads ' + THEME_LABEL + '] 已有「' + otherOwner + '」版型在執行，本腳本略過。請只啟用一支版型腳本。');
+    return;
+  }
+  document.documentElement.setAttribute(OWNER_ATTR, THEME_ID);
 
   const SETTINGS_KEY = 'to-settings';
   const DEFAULTS = {
@@ -3867,7 +3878,29 @@
     clearTimeout(scrapeTimer);
   }
 
+  // 關閉後在角落留一顆低調的按鈕，方便重新開啟
+  function showReopen() {
+    if (document.getElementById('to-reopen')) return;
+    const b = document.createElement('button');
+    b.id = 'to-reopen';
+    b.type = 'button';
+    b.textContent = '開啟 ' + THEME_LABEL + ' 模式';
+    b.title = '重新開啟（Alt+Shift+O）';
+    b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483646;padding:6px 12px;'
+      + 'font:12px/1.2 system-ui,sans-serif;color:#555;background:#fff;border:1px solid #ccc;'
+      + 'border-radius:14px;opacity:.4;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)';
+    b.addEventListener('mouseenter', () => { b.style.opacity = '1'; });
+    b.addEventListener('mouseleave', () => { b.style.opacity = '.4'; });
+    b.addEventListener('click', () => window.TO_CONTENT?.setEnabled(true));
+    document.documentElement.appendChild(b);
+  }
+
+  function hideReopen() {
+    document.getElementById('to-reopen')?.remove();
+  }
+
   function activate() {
+    hideReopen();
     document.documentElement.classList.add('to-outlook-active');
     document.documentElement.classList.remove('to-outlook-boot');
     applyThemeClass(true);
@@ -3892,6 +3925,7 @@
       ui.unmount();
     }
     applyTabDisguise(false);
+    showReopen();
   }
 
   function applySettings(nextPartial) {
@@ -3981,6 +4015,7 @@
       activate();
     } else {
       document.documentElement.classList.remove('to-outlook-boot', 'to-theme-gmail');
+          showReopen();
     }
   }
 
